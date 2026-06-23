@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebumen Labor Market Insights</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1F4E78; /* Classic Navy */
+            --secondary-color: #2C3E50; /* Slate Blue */
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* 1. INITIAL LOADING SCREEN ANIMATION */
+        #loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary-color);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+        }
+
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 8px solid rgba(255,255,255,0.1);
+            border-left-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        #loader-wrapper p {
+            color: #ffffff;
+            margin-top: 20px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* 2. MAIN WEBSITE LAYOUT & TRANSITIONS */
+        .main-content {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .main-content.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header Style */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-title h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header-title p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        .header-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Dashboard Container & Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 100%;
+            gap: 25px;
+        }
+
+        /* Extra Information Cards (Menambah Kece / Interaktif) */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 5px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            background: #f0f4f8;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .card-info h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        .card-info p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        /* 3. LOOKER STUDIO IFRAME CONTAINER */
+        .iframe-container {
+            position: relative;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 15px;
+            width: 100%;
+            /* Aspek rasio optimal untuk Looker Studio agar tidak terpotong */
+            height: 780px; 
+            transition: box-shadow 0.3s ease;
+        }
+
+        .iframe-container:hover {
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            header {
+                text-align: center;
+                flex-direction: column;
+            }
+            .iframe-container {
+                height: 600px; /* Sedikit lebih kecil di layar mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. LOADING SCREEN -->
+    <div id="loader-wrapper">
+        <div class="spinner"></div>
+        <p>MEMUAT DASHBOARD INTERAKTIF...</p>
+    </div>
+
+    <!-- 2. MAIN INTERFACE -->
+    <div class="main-content" id="main-content">
+        
+        <!-- Header Banner -->
+        <header>
+            <div class="header-title">
+                <h1>Kebumen Labor Market Insights</h1>
+                <p>Analisis Tren Penduduk Bekerja Menurut Lapangan Pekerjaan Utama & Jenis Kelamin</p>
+            </div>
+            <div class="header-badge">
+                <i class="fa-solid fa-calendar-days"></i> Periode Data: 2022 - 2024
+            </div>
+        </header>
+
+        <!-- Quick Glance Cards -->
+        <div class="info-cards">
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="card-info">
+                    <h3>Sumber Data Utama</h3>
+                    <p>Kabupaten Kebumen</p>
+                </div>
+            </div>
+            <div class="card" style="border-left-color: #2ecc71;">
+                <div class="card-icon" style="color: #2ecc71; background: #e8f8f0;"><i class="fa-solid fa-filter"></i></div>
+                <div class="card-info">
+                    <h3>Fitur Interaktif</h3>
+                    <p>3 Dropdown Filter Aktif</p>
+                </div>
+            </div>
+            <div class="card" style="border-left-color: #e67e22;">
+                <div class="card-icon" style="color: #e67e22; background: #fdf2e9;"><i class="fa-solid fa-chart-pie"></i></div>
+                <div class="card-info">
+                    <h3>Teknologi Visualisasi</h3>
+                    <p>Looker Studio Engine</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Space -->
+        <div class="dashboard-grid">
+            <div class="iframe-container">
+                <!-- Embedded Looker Studio Frame -->
+                <iframe src="https://datastudio.google.com/embed/reporting/12d7badd-7d17-4ef1-930a-e0f4b2e49aee/page/Xp51F" 
+                        allowfullscreen 
+                        sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Dashboard Ketenagakerjaan Kebumen. Built with Looker Studio & Pure CSS Transitions.</p>
+        </footer>
+    </div>
+
+    <!-- 3. TRANSITION & LOADER SCRIPT -->
+    <script>
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('loader-wrapper');
+            const content = document.getElementById('main-content');
+            
+            // Memberikan sedikit jeda dramatis agar efek animasi loading terasa halus
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+                
+                // Memicu efek fade-in dan translate up pada konten utama
+                content.classList.add('loaded');
+            }, 1200); 
+        });
+    </script>
+</body>
+</html>
